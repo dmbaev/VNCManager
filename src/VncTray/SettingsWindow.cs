@@ -21,8 +21,8 @@ internal sealed class SettingsWindow : Window
     private readonly TextBlock status = Text("");
     private readonly TextBlock history = Text("");
     private readonly TextBlock subtitle = new() { Opacity = .7 };
+    private readonly TextBlock aboutName = new() { FontSize = 16, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold };
     private readonly TextBlock aboutVersion = Text("");
-    private readonly TextBlock aboutDescription = Text("");
     private readonly TextBlock languageHint = Text("");
     private readonly TextBlock exclusionsHelp = Text("");
     private readonly TextBlock historyFromFolder = Text("");
@@ -150,7 +150,7 @@ internal sealed class SettingsWindow : Window
             Card(historyCardTitle, historyFromFolder, historyButton, historyScroll));
         tabApplication.Content = Page(
             Card(startupCardTitle, language, languageHint, startup, openConfig, administrator, modeLabel, Text(configPath)),
-            Card(aboutCardTitle, aboutVersion, aboutDescription, githubLink),
+            Card(aboutCardTitle, aboutName, aboutVersion, githubLink),
             Card(trayCardTitle, trayHelp));
         tabs = new TabView { IsAddTabButtonVisible = false, CanDragTabs = false, CanReorderTabs = false, TabWidthMode = TabViewWidthMode.Equal };
         tabs.TabItems.Add(tabConnections);
@@ -237,8 +237,8 @@ internal sealed class SettingsWindow : Window
         aboutCardTitle.Text = Loc.Get("CardAbout");
         trayCardTitle.Text = Loc.Get("CardTray");
         languageHint.Text = Loc.Get("LanguageRestartHint");
+        aboutName.Text = Loc.Get("AppDisplayName");
         aboutVersion.Text = Loc.Format("AboutVersion", AppVersion.Display);
-        aboutDescription.Text = Loc.Get("AboutDescription");
         githubLink.Content = Loc.Get("AboutGitHub");
         githubLink.NavigateUri = new Uri(Loc.RepositoryUrl);
         modeLabel.Text = Elevation.IsAdministrator ? Loc.Get("ModeAdmin") : Loc.Get("ModeUser");
