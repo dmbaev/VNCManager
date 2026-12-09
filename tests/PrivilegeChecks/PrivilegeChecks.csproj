@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net10.0-windows</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../src/VncTray/Core/*.cs" Link="Core/%(Filename)%(Extension)" />
+    <Compile Include="../../src/VncTray/Elevation.cs" Link="Elevation.cs" />
+    <Compile Include="../../src/VncTray/NormalUserProcess.cs" Link="NormalUserProcess.cs" />
+    <Compile Include="../../src/VncTray/Installation.cs" Link="Installation.cs" />
+  </ItemGroup>
+</Project>

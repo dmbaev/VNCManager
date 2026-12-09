@@ -1,0 +1,11 @@
+{
+  "shortcutsFolder": "C:\\VNC\\Connections",
+  "refreshIntervalSeconds": 3600,
+  "includeSubfolders": true,
+  "fileExtensions": [".lnk", ".vnc", ".rdp"],
+  "startWithWindows": false,
+  "updateFolderName": "VNCManagerUpdate",
+  "excludedFolders": ["VNCManagerUpdate", "#recycle"],
+  "updateCheckIntervalSeconds": 86400,
+  "language": "system"
+}

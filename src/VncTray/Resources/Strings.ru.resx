@@ -1,0 +1,397 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>1.3</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="SearchPlaceholder" xml:space="preserve">
+    <value>Поиск…</value>
+  </data>
+  <data name="MenuTitle" xml:space="preserve">
+    <value>VNC Manager — меню</value>
+  </data>
+  <data name="Favorites" xml:space="preserve">
+    <value>Избранное</value>
+  </data>
+  <data name="Recent" xml:space="preserve">
+    <value>Недавние</value>
+  </data>
+  <data name="RecentTooltip" xml:space="preserve">
+    <value>Недавние подключения</value>
+  </data>
+  <data name="NoConnections" xml:space="preserve">
+    <value>Нет подключений</value>
+  </data>
+  <data name="NothingFound" xml:space="preserve">
+    <value>Ничего не найдено</value>
+  </data>
+  <data name="RefreshShortcuts" xml:space="preserve">
+    <value>Обновить ярлыки</value>
+  </data>
+  <data name="RemoveFavorite" xml:space="preserve">
+    <value>Убрать из избранного</value>
+  </data>
+  <data name="AddFavorite" xml:space="preserve">
+    <value>В избранное</value>
+  </data>
+  <data name="RemoveRecent" xml:space="preserve">
+    <value>Убрать из недавних</value>
+  </data>
+  <data name="MenuNotBound" xml:space="preserve">
+    <value>Меню ещё не привязано к значку.</value>
+  </data>
+  <data name="LoadingConnections" xml:space="preserve">
+    <value>Загрузка подключений…</value>
+  </data>
+  <data name="TrayCreateFailed" xml:space="preserve">
+    <value>Не удалось создать значок в трее.</value>
+  </data>
+  <data name="UpdateAvailableTitle" xml:space="preserve">
+    <value>Доступно обновление VNC Manager</value>
+  </data>
+  <data name="UpdateAvailableBody" xml:space="preserve">
+    <value>Версия {0}. Откройте настройки щелчком по значку в трее.</value>
+  </data>
+  <data name="TrayTipError" xml:space="preserve">
+    <value>VNC Manager — ошибка: {0}</value>
+  </data>
+  <data name="TrayTipUpdate" xml:space="preserve">
+    <value>VNC Manager — доступна версия {0}</value>
+  </data>
+  <data name="TrayTipReady" xml:space="preserve">
+    <value>VNC Manager — готов к работе</value>
+  </data>
+  <data name="IconLoadFailed" xml:space="preserve">
+    <value>Не удалось загрузить иконку {0}</value>
+  </data>
+  <data name="SettingsTitle" xml:space="preserve">
+    <value>VNC Manager {0} — настройки</value>
+  </data>
+  <data name="SettingsSubtitle" xml:space="preserve">
+    <value>Ваши подключения под рукой  ·  Версия {0}</value>
+  </data>
+  <data name="FolderHeader" xml:space="preserve">
+    <value>Папка подключений</value>
+  </data>
+  <data name="FolderPlaceholder" xml:space="preserve">
+    <value>C:\VNC\Connections или \\server\share</value>
+  </data>
+  <data name="RefreshIntervalHeader" xml:space="preserve">
+    <value>Обновление списка, секунд · 0 — вручную</value>
+  </data>
+  <data name="ExtensionsHeader" xml:space="preserve">
+    <value>Расширения через запятую</value>
+  </data>
+  <data name="IncludeSubfolders" xml:space="preserve">
+    <value>Показывать вложенные папки</value>
+  </data>
+  <data name="StartWithWindows" xml:space="preserve">
+    <value>Запускать при входе в Windows</value>
+  </data>
+  <data name="ExcludedFoldersHeader" xml:space="preserve">
+    <value>Исключённые папки — по одному имени на строку</value>
+  </data>
+  <data name="UpdateFolderHeader" xml:space="preserve">
+    <value>Подпапка обновлений</value>
+  </data>
+  <data name="UpdateIntervalHeader" xml:space="preserve">
+    <value>Проверка обновлений, секунд · 0 — вручную</value>
+  </data>
+  <data name="HistoryHint" xml:space="preserve">
+    <value>Нажмите «Загрузить историю», чтобы увидеть версии и описание изменений.</value>
+  </data>
+  <data name="SaveSettings" xml:space="preserve">
+    <value>Сохранить настройки</value>
+  </data>
+  <data name="OpenSettingsFolder" xml:space="preserve">
+    <value>Открыть папку настроек</value>
+  </data>
+  <data name="RetryAsAdmin" xml:space="preserve">
+    <value>Повторить с правами администратора</value>
+  </data>
+  <data name="OpenFolderFailed" xml:space="preserve">
+    <value>Не удалось открыть папку: {0}</value>
+  </data>
+  <data name="LoadHistory" xml:space="preserve">
+    <value>Загрузить историю</value>
+  </data>
+  <data name="LoadingHistory" xml:space="preserve">
+    <value>Загрузка истории…</value>
+  </data>
+  <data name="HistoryUnavailable" xml:space="preserve">
+    <value>История недоступна.</value>
+  </data>
+  <data name="HistoryReadFailed" xml:space="preserve">
+    <value>Не удалось прочитать историю: {0}</value>
+  </data>
+  <data name="OpenConnectionsFolder" xml:space="preserve">
+    <value>Открыть папку подключений</value>
+  </data>
+  <data name="CheckUpdates" xml:space="preserve">
+    <value>Проверить обновления</value>
+  </data>
+  <data name="InstallUpdate" xml:space="preserve">
+    <value>Установить доступное обновление</value>
+  </data>
+  <data name="TabConnections" xml:space="preserve">
+    <value>Подключения</value>
+  </data>
+  <data name="CardConnections" xml:space="preserve">
+    <value>Подключения</value>
+  </data>
+  <data name="CardExclusions" xml:space="preserve">
+    <value>Исключения</value>
+  </data>
+  <data name="ExclusionsHelp" xml:space="preserve">
+    <value>Имена исключаются на любой глубине вместе с содержимым. Папка обновлений всегда исключена.</value>
+  </data>
+  <data name="TabUpdates" xml:space="preserve">
+    <value>Обновления</value>
+  </data>
+  <data name="CardUpdateSource" xml:space="preserve">
+    <value>Источник обновлений</value>
+  </data>
+  <data name="CardVersionHistory" xml:space="preserve">
+    <value>История версий</value>
+  </data>
+  <data name="HistoryFromFolder" xml:space="preserve">
+    <value>Из сохранённой папки подключений · новые версии сверху</value>
+  </data>
+  <data name="TabApplication" xml:space="preserve">
+    <value>Приложение</value>
+  </data>
+  <data name="CardStartup" xml:space="preserve">
+    <value>Запуск и настройки</value>
+  </data>
+  <data name="ModeAdmin" xml:space="preserve">
+    <value>Режим: администратор</value>
+  </data>
+  <data name="ModeUser" xml:space="preserve">
+    <value>Режим: обычный пользователь</value>
+  </data>
+  <data name="CardTray" xml:space="preserve">
+    <value>Работа в трее</value>
+  </data>
+  <data name="TrayHelp" xml:space="preserve">
+    <value>Щелчок по значку в трее открывает настройки. Правый щелчок показывает подключения. Закрытие окна скрывает настройки.</value>
+  </data>
+  <data name="IntervalsMustBeInteger" xml:space="preserve">
+    <value>Интервалы должны быть целыми числами.</value>
+  </data>
+  <data name="HistoryHintAfterSave" xml:space="preserve">
+    <value>Нажмите «Загрузить историю», чтобы обновить список из сохранённой папки.</value>
+  </data>
+  <data name="NotSaved" xml:space="preserve">
+    <value>Не сохранено: {0}</value>
+  </data>
+  <data name="LanguageHeader" xml:space="preserve">
+    <value>Язык</value>
+  </data>
+  <data name="LanguageSystem" xml:space="preserve">
+    <value>Язык системы</value>
+  </data>
+  <data name="LanguageEnglish" xml:space="preserve">
+    <value>English</value>
+  </data>
+  <data name="LanguageRussian" xml:space="preserve">
+    <value>Русский</value>
+  </data>
+  <data name="LanguageRestartHint" xml:space="preserve">
+    <value>Язык применяется сразу. Имена файлов подключений остаются как на диске.</value>
+  </data>
+  <data name="CardAbout" xml:space="preserve">
+    <value>О программе</value>
+  </data>
+  <data name="AboutDescription" xml:space="preserve">
+    <value>Менеджер готовых файлов подключений VNC/RDP в системном трее. Запускает ярлыки через Windows; это не VNC-клиент и не хранилище паролей.</value>
+  </data>
+  <data name="AboutVersion" xml:space="preserve">
+    <value>Версия {0}</value>
+  </data>
+  <data name="AboutGitHub" xml:space="preserve">
+    <value>Репозиторий на GitHub</value>
+  </data>
+  <data name="AppDisplayName" xml:space="preserve">
+    <value>VNC Manager</value>
+  </data>
+  <data name="SettingsError" xml:space="preserve">
+    <value>Ошибка настроек: {0}</value>
+  </data>
+  <data name="HistoryEmpty" xml:space="preserve">
+    <value>История обновлений пока пуста.</value>
+  </data>
+  <data name="HistoryVersion" xml:space="preserve">
+    <value>Версия {0}</value>
+  </data>
+  <data name="HistoryInstalled" xml:space="preserve">
+    <value> (установлена)</value>
+  </data>
+  <data name="HistoryNoNotes" xml:space="preserve">
+    <value>Описание не указано.</value>
+  </data>
+  <data name="CriticalSettingsError" xml:space="preserve">
+    <value>Критическая ошибка настроек</value>
+  </data>
+  <data name="SettingsJsonPreserved" xml:space="preserve">
+    <value>Исходный JSON оставлен без изменений. Исправьте его или сохраните настройки заново.</value>
+  </data>
+  <data name="PreviousUpdateFailed" xml:space="preserve">
+    <value>Предыдущее обновление не завершено: {0}</value>
+  </data>
+  <data name="UpdateSourceChanged" xml:space="preserve">
+    <value>Источник обновлений изменён; ожидается проверка.</value>
+  </data>
+  <data name="WaitForUpdate" xml:space="preserve">
+    <value>Дождитесь завершения обновления.</value>
+  </data>
+  <data name="CriticalFolderUnavailable" xml:space="preserve">
+    <value>Критическая ошибка — папка недоступна</value>
+  </data>
+  <data name="ConnectionsCount" xml:space="preserve">
+    <value>Подключений: {0}</value>
+  </data>
+  <data name="HasWarnings" xml:space="preserve">
+    <value> • есть предупреждения</value>
+  </data>
+  <data name="RefreshedStatus" xml:space="preserve">
+    <value>Обновлено: {0}. Подключений: {1}.</value>
+  </data>
+  <data name="CriticalOpenSettings" xml:space="preserve">
+    <value>Критическая ошибка — откройте настройки</value>
+  </data>
+  <data name="ListUpdateFailed" xml:space="preserve">
+    <value>Не удалось обновить список: {0}</value>
+  </data>
+  <data name="NoNewUpdates" xml:space="preserve">
+    <value>Новых обновлений нет. Источник: {0}</value>
+  </data>
+  <data name="UpdateReady" xml:space="preserve">
+    <value>Доступна версия {0}. Установка — через меню трея.</value>
+  </data>
+  <data name="UpdateCheckFailed" xml:space="preserve">
+    <value>Не удалось проверить обновления: {0}</value>
+  </data>
+  <data name="NoPreparedUpdate" xml:space="preserve">
+    <value>Нет подготовленного обновления. Нажмите «Проверить обновления».</value>
+  </data>
+  <data name="UpdateNeedsPackage" xml:space="preserve">
+    <value>Обновление доступно в готовой сборке с VNC Manager.exe и подпапкой app.</value>
+  </data>
+  <data name="UpdateGone" xml:space="preserve">
+    <value>Обновление больше не доступно. Повторите проверку.</value>
+  </data>
+  <data name="PreparingUpdate" xml:space="preserve">
+    <value>Подготовка версии {0}: копирование и проверка пакета…</value>
+  </data>
+  <data name="UpdateHelperStartFailed" xml:space="preserve">
+    <value>Не удалось запустить установщик обновления.</value>
+  </data>
+  <data name="UpdateHelperFailed" xml:space="preserve">
+    <value>Установщик не смог начать обновление. Подробности: .last-update-error.txt рядом с загрузчиком.</value>
+  </data>
+  <data name="UpdateHelperTimeout" xml:space="preserve">
+    <value>Установщик не ответил. Текущая версия продолжает работать.</value>
+  </data>
+  <data name="UpdateNotInstalled" xml:space="preserve">
+    <value>Обновление не установлено: {0}</value>
+  </data>
+  <data name="AccessDeniedEvenAdmin" xml:space="preserve">
+    <value>Доступ запрещён даже администратору. Для сетевой папки проверьте права на сервере и сетевую учётную запись.</value>
+  </data>
+  <data name="NeedElevation" xml:space="preserve">
+    <value>Недостаточно прав. Подтвердите запрос Windows для повторной попытки.</value>
+  </data>
+  <data name="ElevationCancelled" xml:space="preserve">
+    <value>Запрос администратора отменён. Программа продолжает работать с обычными правами.</value>
+  </data>
+  <data name="ElevationFailed" xml:space="preserve">
+    <value>Повтор с правами администратора не выполнен: {0} Используйте повышение прав текущей учётной записи; вход под другой учётной записью не поддерживается.</value>
+  </data>
+  <data name="UpdateStillPending" xml:space="preserve">
+    <value>Установщик ещё не завершил обновление.</value>
+  </data>
+  <data name="ReturnToNormalFailed" xml:space="preserve">
+    <value>Не удалось вернуться к обычным правам: {0} Завершите программу и запустите её обычным способом.</value>
+  </data>
+  <data name="ErrorPrefix" xml:space="preserve">
+    <value>Ошибка: {0}</value>
+  </data>
+  <data name="PreviewStatus" xml:space="preserve">
+    <value>Предпросмотр • тестовые подключения</value>
+  </data>
+  <data name="PreviewActionDone" xml:space="preserve">
+    <value>Команда выполнена • предпросмотр</value>
+  </data>
+  <data name="PreviewOpenMenu" xml:space="preserve">
+    <value>Открыть меню трея</value>
+  </data>
+  <data name="PreviewTitle" xml:space="preserve">
+    <value>VNC Manager — предпросмотр</value>
+  </data>
+  <data name="ErrShortcutsFolderRequired" xml:space="preserve">
+    <value>Укажите папку подключений.</value>
+  </data>
+  <data name="ErrPathAbsolute" xml:space="preserve">
+    <value>Путь к папке должен быть абсолютным.</value>
+  </data>
+  <data name="ErrUpdateFolderName" xml:space="preserve">
+    <value>Укажите простое имя папки обновлений, например VNCManagerUpdate.</value>
+  </data>
+  <data name="ErrExcludedFolders" xml:space="preserve">
+    <value>Исключения должны содержать имена папок без пути, по одному на строку.</value>
+  </data>
+  <data name="ErrUpdateInterval" xml:space="preserve">
+    <value>Интервал проверки обновлений: 0 либо от 30 до 86400 секунд.</value>
+  </data>
+  <data name="ErrRefreshInterval" xml:space="preserve">
+    <value>Интервал: 0 (отключён) либо от 5 до 86400 секунд.</value>
+  </data>
+  <data name="ErrExtensions" xml:space="preserve">
+    <value>Расширения должны иметь вид .lnk, .vnc, .rdp.</value>
+  </data>
+  <data name="ErrSettingsObject" xml:space="preserve">
+    <value>JSON не содержит объект настроек.</value>
+  </data>
+  <data name="ErrBadVersion" xml:space="preserve">
+    <value>Неверный номер версии: {0}</value>
+  </data>
+  <data name="ErrDeepFolder" xml:space="preserve">
+    <value>Пропущена слишком глубокая папка: {0}</value>
+  </data>
+  <data name="ErrPathListObject" xml:space="preserve">
+    <value>JSON не содержит список путей.</value>
+  </data>
+  <data name="ErrPathRequired" xml:space="preserve">
+    <value>Путь не указан.</value>
+  </data>
+  <data name="ErrPathMustBeAbsolute" xml:space="preserve">
+    <value>Путь должен быть абсолютным.</value>
+  </data>
+</root>

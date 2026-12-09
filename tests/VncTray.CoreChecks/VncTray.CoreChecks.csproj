@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <NeutralResourcesLanguage>en</NeutralResourcesLanguage>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../src/VncTray/Core/*.cs" Link="Core/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="../../src/VncTray/Resources/Strings.resx" Link="Resources/Strings.resx">
+      <LogicalName>VncTray.Resources.Strings.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="../../src/VncTray/Resources/Strings.ru.resx" Link="Resources/Strings.ru.resx">
+      <LogicalName>VncTray.Resources.Strings.ru.resources</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+</Project>
