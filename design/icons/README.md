@@ -1,6 +1,6 @@
 # VNC Manager — концепция иконки
 
-Утверждённые исходники 1.10.0 (Agent Store / media):
+Утверждённые исходники 1.10.2 (Agent Store / media):
 
 - `vnc-app-icon.jpg` — iOS-style синий squircle с белым монитором (макет на бумажном фоне).
 - `vnc-tray-icon.jpg` — компактный синий монитор без зелёного бейджа (на checker-фоне).

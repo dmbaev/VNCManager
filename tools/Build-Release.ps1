@@ -1,5 +1,5 @@
 param(
-    [string]$Version = '1.10.1',
+    [string]$Version = '1.10.2',
     [string]$Output = (Join-Path $PSScriptRoot '..\artifacts\VNCManager'),
     [switch]$NoRestore
 )
