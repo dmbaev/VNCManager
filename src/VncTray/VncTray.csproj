@@ -39,11 +39,6 @@
         <RelativePath>%(_VncXbf.RecursiveDir)%(_VncXbf.Filename)%(_VncXbf.Extension)</RelativePath>
         <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
       </ResolvedFileToPublish>
-      <_VncSatellites Include="$(TargetDir)**\$(AssemblyName).resources.dll" />
-      <ResolvedFileToPublish Include="@(_VncSatellites)">
-        <RelativePath>%(_VncSatellites.RecursiveDir)%(_VncSatellites.Filename)%(_VncSatellites.Extension)</RelativePath>
-        <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
-      </ResolvedFileToPublish>
     </ItemGroup>
   </Target>
 </Project>
