@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="src/VncTray/Assets/app.png" alt="VNC Manager" width="128" />
+</p>
+
 # VNC Manager 1.10.4
 
 ## English
