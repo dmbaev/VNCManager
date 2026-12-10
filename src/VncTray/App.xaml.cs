@@ -119,6 +119,7 @@ public partial class App : Application
             tray.OpenFile = path => Launch(path);
             tray.Settings = () => { window.Load(settings); window.Activate(); };
             tray.Refresh = async () => { await RefreshAsync(reload: true); await CheckUpdatesAsync(); };
+            tray.Exit = Quit;
             tray.FavoritePaths = () => SafeLoadPaths(favorites);
             tray.RecentPaths = () => SafeLoadPaths(history);
             tray.AddFavorite = path => SafeMutatePaths(favorites, store => store.Add(path));

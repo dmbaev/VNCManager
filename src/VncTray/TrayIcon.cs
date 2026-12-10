@@ -24,6 +24,7 @@ internal sealed class TrayIcon : IDisposable
     public Action<string>? OpenFile { get; set; }
     public Action? Refresh { get; set; }
     public Action? Settings { get; set; }
+    public Action? Exit { get; set; }
     public Func<IReadOnlyList<string>> FavoritePaths { get; set; } = static () => [];
     public Func<IReadOnlyList<string>> RecentPaths { get; set; } = static () => [];
     public Action<string>? AddFavorite { get; set; }

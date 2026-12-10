@@ -138,7 +138,7 @@ internal sealed class TrayMenuWindow : Window, IDisposable
             var recentEntries = recent
                 .Select(path => new ShortcutEntry(ConnectionNames.DisplayName(path), path))
                 .ToArray();
-            var recentButton = Add(Loc.Get("Recent"), null, folder: true, tooltip: Loc.Get("RecentTooltip"));
+            var recentButton = Add(Loc.Get("Recent"), null, folder: true, tooltip: Loc.Get("RecentTooltip"), italic: true);
             recentButton.IsEnabled = true;
             recentButton.Click += (_, _) => OpenFolderMenu(recentButton, recentEntries, tray, favoriteSet);
             recentButton.PointerEntered += (_, _) =>
@@ -170,6 +170,7 @@ internal sealed class TrayMenuWindow : Window, IDisposable
             Add(string.IsNullOrWhiteSpace(query) ? Loc.Get("NoConnections") : Loc.Get("NothingFound"), null);
         Separator();
         Add(Loc.Get("RefreshShortcuts"), () => tray.Refresh?.Invoke());
+        Add(Loc.Get("Exit"), () => tray.Exit?.Invoke());
     }
 
     private static IReadOnlyList<string> FilterPaths(IReadOnlyList<string> paths, string? query)
@@ -224,7 +225,7 @@ internal sealed class TrayMenuWindow : Window, IDisposable
         IsHitTestVisible = false
     });
 
-    private Button Add(string label, Action? action, bool folder = false, string? tooltip = null)
+    private Button Add(string label, Action? action, bool folder = false, string? tooltip = null, bool italic = false)
     {
         var row = new Grid { ColumnSpacing = 4 };
         row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
@@ -233,6 +234,7 @@ internal sealed class TrayMenuWindow : Window, IDisposable
         {
             Text = label,
             FontSize = 12,
+            FontStyle = italic ? Windows.UI.Text.FontStyle.Italic : Windows.UI.Text.FontStyle.Normal,
             TextTrimming = TextTrimming.CharacterEllipsis,
             VerticalAlignment = VerticalAlignment.Center
         });

@@ -55,6 +55,9 @@
   <data name="RefreshShortcuts" xml:space="preserve">
     <value>Refresh shortcuts</value>
   </data>
+  <data name="Exit" xml:space="preserve">
+    <value>Exit</value>
+  </data>
   <data name="RemoveFavorite" xml:space="preserve">
     <value>Remove from favorites</value>
   </data>
