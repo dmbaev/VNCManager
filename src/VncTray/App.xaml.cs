@@ -270,7 +270,11 @@ public partial class App : Application
     {
         try
         {
-            Process.Start(new ProcessStartInfo(path) { UseShellExecute = true });
+            // Keep viewers/shell apps out of app\ as their working directory — that locks folder renames during updates.
+            var start = new ProcessStartInfo(path) { UseShellExecute = true };
+            var directory = Path.GetDirectoryName(path);
+            if (!string.IsNullOrWhiteSpace(directory)) start.WorkingDirectory = directory;
+            Process.Start(start);
             if (recordHistory && File.Exists(path))
                 SafeMutatePaths(history, store => store.Record(path));
         }
