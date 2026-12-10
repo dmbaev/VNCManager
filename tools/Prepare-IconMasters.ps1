@@ -88,7 +88,8 @@ try {
         }
     }
     if ($maxX -lt $minX) { throw 'App icon content not found' }
-    $box = New-SquareFromBounds $minX $minY $maxX $maxY $w $h 6
+    # Tight pad: squircle should nearly fill the canvas so the app icon reads large.
+    $box = New-SquareFromBounds $minX $minY $maxX $maxY $w $h 2
     $cropped = [Drawing.Bitmap]::new($box.Side, $box.Side, [Drawing.Imaging.PixelFormat]::Format32bppArgb)
     for ($y = 0; $y -lt $box.Side; $y++) {
         for ($x = 0; $x -lt $box.Side; $x++) {
