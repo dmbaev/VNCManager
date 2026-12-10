@@ -54,3 +54,11 @@ In **Application → Language** choose System / English / Russian, then **Save s
 
 Connection file names always stay as on disk.  
 Имена файлов подключений всегда остаются как на диске.
+
+---
+
+### Updates / Обновления
+
+**English.** Optional updates live in a `VNCManagerUpdate` subfolder next to the connections folder. The channel uses `version.json` (latest) and `releases.json` (history). Each package is a ZIP of the `app` folder with a SHA-256 checksum. The tray only offers an update after a successful check; the user must confirm install. The native launcher then swaps `app` atomically (with backup/rollback).
+
+**Русский.** Опциональные обновления лежат в подпапке `VNCManagerUpdate` рядом с папкой подключений. Канал: `version.json` (актуальная версия) и `releases.json` (история). Пакет — ZIP папки `app` с контрольной суммой SHA-256. Трей предлагает обновление только после успешной проверки; установку подтверждает пользователь. Нативный загрузчик атомарно меняет `app` (с резервной копией и откатом).
