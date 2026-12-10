@@ -33,7 +33,6 @@ function New-RecoloredTray([Drawing.Bitmap]$source, [Drawing.Color]$color) {
                 $result.SetPixel($x, $y, [Drawing.Color]::Transparent)
                 continue
             }
-            # Preserve source luminance so the filled monitor keeps depth after recolor.
             $lum = (0.2126 * $p.R + 0.7152 * $p.G + 0.0722 * $p.B) / 255.0
             $shade = [Math]::Max(0.55, [Math]::Min(1.15, 0.55 + $lum * 0.7))
             $r = [Math]::Min(255, [int]($color.R * $shade))
@@ -69,6 +68,16 @@ function Write-Ico([string]$path, [Drawing.Bitmap[]]$frames) {
     } finally { $writer.Dispose() }
 }
 
+function Write-TrayIco([Drawing.Bitmap]$source, [string]$name) {
+    $frames = @(foreach ($size in @(16, 20, 24, 32, 40, 48, 64)) {
+        $frame = Resize-Bitmap $source $size
+        $frame.Save((Join-Path $previewDir "$name-$size.png"), [Drawing.Imaging.ImageFormat]::Png)
+        $frame
+    })
+    Write-Ico (Join-Path $assetDir "$name.ico") $frames
+    foreach ($frame in $frames) { $frame.Dispose() }
+}
+
 $masterImage = [Drawing.Image]::FromFile([IO.Path]::GetFullPath($Master))
 try {
     $frames = @(foreach ($size in @(16, 20, 24, 32, 48, 64, 128, 256)) { Resize-Bitmap $masterImage $size })
@@ -76,26 +85,19 @@ try {
     foreach ($frame in $frames) { $frame.Dispose() }
 } finally { $masterImage.Dispose() }
 
+# Tray uses the same approved squircle, scaled down. Normal themes keep original colors;
+# error/update recolor the silhouette for status.
 $traySource = [Drawing.Bitmap]::FromFile([IO.Path]::GetFullPath($TrayMaster))
 try {
-    # Concept blue for dark taskbar; darker blue for light taskbar; status colors keep the same silhouette.
-    $variants = @(
-        @('tray-light', [Drawing.ColorTranslator]::FromHtml('#3B9EFF')),
-        @('tray-dark',  [Drawing.ColorTranslator]::FromHtml('#1B6FD6')),
-        @('tray-error', [Drawing.ColorTranslator]::FromHtml('#E53935')),
-        @('tray-update',[Drawing.ColorTranslator]::FromHtml('#18A957'))
-    )
-    foreach ($variant in $variants) {
+    Write-TrayIco $traySource 'tray-light'
+    Write-TrayIco $traySource 'tray-dark'
+    foreach ($variant in @(
+        @('tray-error',  [Drawing.ColorTranslator]::FromHtml('#E53935')),
+        @('tray-update', [Drawing.ColorTranslator]::FromHtml('#18A957'))
+    )) {
         $colored = New-RecoloredTray $traySource $variant[1]
-        try {
-            $frames = @(foreach ($size in @(16, 20, 24, 32, 40, 48, 64)) {
-                $frame = Resize-Bitmap $colored $size
-                $frame.Save((Join-Path $previewDir "$($variant[0])-$size.png"), [Drawing.Imaging.ImageFormat]::Png)
-                $frame
-            })
-            Write-Ico (Join-Path $assetDir "$($variant[0]).ico") $frames
-            foreach ($frame in $frames) { $frame.Dispose() }
-        } finally { $colored.Dispose() }
+        try { Write-TrayIco $colored $variant[0] }
+        finally { $colored.Dispose() }
     }
 } finally { $traySource.Dispose() }
 

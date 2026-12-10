@@ -1,4 +1,4 @@
-# VNC Manager 1.10.2
+# VNC Manager 1.10.3
 
 ## English
 
@@ -16,7 +16,7 @@ Windows tray manager for ready VNC/RDP connection files (`.lnk`, `.vnc`, `.rdp`)
 **Build:**
 
 ```powershell
-.\tools\Build-Release.ps1 -Version 1.10.2
+.\tools\Build-Release.ps1 -Version 1.10.3
 ```
 
 **Repository:** https://github.com/dmbaev/VNCManager
@@ -39,7 +39,7 @@ Windows tray manager for ready VNC/RDP connection files (`.lnk`, `.vnc`, `.rdp`)
 **Сборка:**
 
 ```powershell
-.\tools\Build-Release.ps1 -Version 1.10.2
+.\tools\Build-Release.ps1 -Version 1.10.3
 ```
 
 **Репозиторий:** https://github.com/dmbaev/VNCManager

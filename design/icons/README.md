@@ -1,26 +1,18 @@
-# VNC Manager — концепция иконки
+# VNC Manager — иконки
 
-Утверждённые исходники 1.10.2 (Agent Store / media):
-
-- `vnc-app-icon.jpg` — iOS-style синий squircle с белым монитором (макет на бумажном фоне).
-- `vnc-tray-icon.jpg` — компактный синий монитор без зелёного бейджа (на checker-фоне).
-
-Подготовка и сборка:
+Утверждённый исходник (Agent Store / media): `vnc-app-icon.jpg`.
 
 ```powershell
 .\tools\Prepare-IconMasters.ps1
 .\tools\Build-Icons.ps1
 ```
 
-`Prepare-IconMasters.ps1` вырезает фон макетов и пишет:
+`Prepare-IconMasters.ps1` берёт **тот же** JPG как есть и только делает mockup-фон прозрачным → `app-master.png` и `tray-master.png` (одинаковые).
 
-- `app-master.png` — иконка приложения 1024×1024 с прозрачными углами.
-- `tray-master.png` — силуэт монитора 1024×1024 на прозрачном фоне.
+`Build-Icons.ps1`:
 
-`Build-Icons.ps1` упаковывает masters в ICO и PNG:
+- `app.ico` — 16…256 px
+- `tray-light` / `tray-dark` — тот же squircle, уменьшенный до 16…64 px
+- `tray-error` / `tray-update` — тот же силуэт, перекраска для статуса
 
-- `../../src/VncTray/Assets/app.ico` — 16, 20, 24, 32, 48, 64, 128, 256 px.
-- `tray-light` / `tray-dark` / `tray-error` / `tray-update` — тот же силуэт, перекраска; размеры 16, 20, 24, 32, 40, 48, 64 px; превью в `export/`.
-- Красный статус по-прежнему приоритетнее зелёного (обновление). Зелёный бейдж не рисуется — только перекраска всего значка.
-
-Старые артефакты (liquid-glass concept, procedural outline tray) больше не используются как источник сборки.
+Отдельный `vnc-tray-icon.jpg` больше не используется.
