@@ -7,7 +7,7 @@
 .\tools\Build-Icons.ps1
 ```
 
-`Prepare-IconMasters.ps1` берёт **тот же** JPG как есть и только делает mockup-фон прозрачным → `app-master.png` и `tray-master.png` (одинаковые).
+`Prepare-IconMasters.ps1` берёт `vnc-app-icon.jpg`, вырезает mockup-padding вокруг синего squircle и масштабирует его на ~95% холста 1024 (`-FillPercent 95`) → одинаковые `app-master.png` и `tray-master.png`.
 
 `Build-Icons.ps1`:
 
