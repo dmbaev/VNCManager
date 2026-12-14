@@ -249,18 +249,37 @@ internal sealed class SettingsWindow : Window
     private void FillLanguageOptions(string selected)
     {
         loadingLanguage = true;
-        language.Items.Clear();
-        language.Items.Add(new ComboBoxItem { Content = Loc.Get("LanguageSystem"), Tag = Loc.LanguageSystem });
-        language.Items.Add(new ComboBoxItem { Content = Loc.Get("LanguageEnglish"), Tag = Loc.LanguageEnglish });
-        language.Items.Add(new ComboBoxItem { Content = Loc.Get("LanguageRussian"), Tag = Loc.LanguageRussian });
-        language.SelectedIndex = selected switch
+        try
         {
-            Loc.LanguageEnglish => 1,
-            Loc.LanguageRussian => 2,
-            _ => 0
-        };
-        loadingLanguage = false;
+            // Keep existing ComboBoxItems. Clearing a live selection throws COMException 0x80070490.
+            if (language.Items.Count == 0)
+            {
+                language.Items.Add(new ComboBoxItem { Tag = Loc.LanguageSystem });
+                language.Items.Add(new ComboBoxItem { Tag = Loc.LanguageEnglish });
+                language.Items.Add(new ComboBoxItem { Tag = Loc.LanguageRussian });
+            }
+            foreach (var entry in language.Items)
+            {
+                if (entry is ComboBoxItem item && item.Tag is string code)
+                    item.Content = Loc.Get(LanguageOptionLabel(code));
+            }
+            var index = Loc.NormalizeLanguage(selected) switch
+            {
+                Loc.LanguageEnglish => 1,
+                Loc.LanguageRussian => 2,
+                _ => 0
+            };
+            if (language.SelectedIndex != index) language.SelectedIndex = index;
+        }
+        finally { loadingLanguage = false; }
     }
+
+    private static string LanguageOptionLabel(string code) => Loc.NormalizeLanguage(code) switch
+    {
+        Loc.LanguageEnglish => "LanguageEnglish",
+        Loc.LanguageRussian => "LanguageRussian",
+        _ => "LanguageSystem"
+    };
 
     private string SelectedLanguage() =>
         language.SelectedItem is ComboBoxItem { Tag: string code } ? Loc.NormalizeLanguage(code) : Loc.LanguageSystem;
