@@ -2,7 +2,7 @@
   <img src="src/VncTray/Assets/app.png" alt="VNC Manager" width="128" />
 </p>
 
-# VNC Manager 1.10.4
+# VNC Manager 1.10.5
 
 ## English
 
@@ -20,7 +20,7 @@ Windows tray manager for ready VNC/RDP connection files (`.lnk`, `.vnc`, `.rdp`)
 **Build:**
 
 ```powershell
-.\tools\Build-Release.ps1 -Version 1.10.4
+.\tools\Build-Release.ps1 -Version 1.10.5
 ```
 
 **Repository:** https://github.com/dmbaev/VNCManager
@@ -43,7 +43,7 @@ Windows tray manager for ready VNC/RDP connection files (`.lnk`, `.vnc`, `.rdp`)
 **Сборка:**
 
 ```powershell
-.\tools\Build-Release.ps1 -Version 1.10.4
+.\tools\Build-Release.ps1 -Version 1.10.5
 ```
 
 **Репозиторий:** https://github.com/dmbaev/VNCManager
