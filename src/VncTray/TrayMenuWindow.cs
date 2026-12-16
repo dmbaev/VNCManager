@@ -69,7 +69,7 @@ internal sealed class TrayMenuWindow : Window, IDisposable
         {
             Child = root,
             CornerRadius = new CornerRadius(12),
-            Background = (Brush)Application.Current.Resources["LayerFillColorDefaultBrush"]
+            Background = WindowChrome.TrayMenuSurface()
         };
         Content = surface;
         WindowChrome.Apply(this);
@@ -191,7 +191,11 @@ internal sealed class TrayMenuWindow : Window, IDisposable
 
     private void AttachItemContext(FrameworkElement target, string path, TrayIcon tray, bool isFavorite, bool inRecent)
     {
-        var flyout = new MenuFlyout();
+        var flyout = new MenuFlyout
+        {
+            MenuFlyoutPresenterStyle = MenuSurfaceStyle(target),
+            SystemBackdrop = null
+        };
         var favorite = new MenuFlyoutItem
         {
             Text = isFavorite ? Loc.Get("RemoveFavorite") : Loc.Get("AddFavorite"),
@@ -280,12 +284,10 @@ internal sealed class TrayMenuWindow : Window, IDisposable
         var flyout = new MenuFlyout
         {
             OverlayInputPassThroughElement = scroll,
-            ShowMode = Microsoft.UI.Xaml.Controls.Primitives.FlyoutShowMode.Transient
+            ShowMode = Microsoft.UI.Xaml.Controls.Primitives.FlyoutShowMode.Transient,
+            SystemBackdrop = null
         };
-        var style = new Style(typeof(MenuFlyoutPresenter));
-        style.Setters.Add(new Setter(Control.CornerRadiusProperty, new CornerRadius(12)));
-        style.Setters.Add(new Setter(FrameworkElement.MaxWidthProperty, 440d));
-        flyout.MenuFlyoutPresenterStyle = style;
+        flyout.MenuFlyoutPresenterStyle = MenuSurfaceStyle(anchor, maxWidth: 440);
         void Populate(IList<MenuFlyoutItemBase> target, IReadOnlyList<ShortcutEntry> source)
         {
             foreach (var entry in source)
@@ -325,6 +327,19 @@ internal sealed class TrayMenuWindow : Window, IDisposable
         };
         flyout.ShowAt(anchor, new Microsoft.UI.Xaml.Controls.Primitives.FlyoutShowOptions
         { Placement = Microsoft.UI.Xaml.Controls.Primitives.FlyoutPlacementMode.RightEdgeAlignedTop });
+    }
+
+    private static Style MenuSurfaceStyle(FrameworkElement themeSource, double? maxWidth = null)
+    {
+        var style = new Style(typeof(MenuFlyoutPresenter));
+        if (Application.Current.Resources.TryGetValue("DefaultMenuFlyoutPresenterStyle", out var basedOn) && basedOn is Style based)
+            style.BasedOn = based;
+        style.Setters.Add(new Setter(Control.CornerRadiusProperty, new CornerRadius(12)));
+        style.Setters.Add(new Setter(Control.BackgroundProperty, WindowChrome.TrayMenuSurface(themeSource)));
+        // Default presenter uses a transparent fill plus Desktop Acrylic, which reads lighter than the parent menu.
+        if (maxWidth is { } width)
+            style.Setters.Add(new Setter(FrameworkElement.MaxWidthProperty, width));
+        return style;
     }
 
     private static MenuFlyoutItem CompactItem(string text) => new()
