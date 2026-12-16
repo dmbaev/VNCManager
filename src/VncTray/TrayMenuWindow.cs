@@ -72,6 +72,7 @@ internal sealed class TrayMenuWindow : Window, IDisposable
             Background = (Brush)Application.Current.Resources["LayerFillColorDefaultBrush"]
         };
         Content = surface;
+        WindowChrome.Apply(this);
         search.TextChanged += (_, _) => QueueRebuild();
         search.KeyDown += OnSearchKeyDown;
         surface.AddHandler(UIElement.KeyDownEvent, new KeyEventHandler(OnKeyDown), true);

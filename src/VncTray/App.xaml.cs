@@ -57,8 +57,11 @@ public partial class App : Application
             var previewButton = new Microsoft.UI.Xaml.Controls.Button { Content = Loc.Get("PreviewOpenMenu"),
                 HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
             previewButton.Click += (_, _) => tray.ShowMenu();
-            previewWindow = new Window { Title = Loc.Get("PreviewTitle"), Content = previewButton };
+            var previewRoot = new Microsoft.UI.Xaml.Controls.Grid();
+            previewRoot.Children.Add(previewButton);
+            previewWindow = new Window { Title = Loc.Get("PreviewTitle"), Content = previewRoot };
             previewWindow.AppWindow.Resize(new Windows.Graphics.SizeInt32(420, 200));
+            WindowChrome.Apply(previewWindow);
             previewWindow.Closed += (_, _) => Quit();
             previewWindow.Activate();
             return;
