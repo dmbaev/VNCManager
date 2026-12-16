@@ -60,6 +60,25 @@ internal sealed class SettingsWindow : Window
 
     private static NumberBox Number() => new() { Minimum = 0, Maximum = 86400, SpinButtonPlacementMode = NumberBoxSpinButtonPlacementMode.Compact };
     private static TextBlock Text(string text) => new() { Text = text, TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true };
+    private static Brush ThemeBrush(string key)
+    {
+        if (Application.Current.Resources.ThemeDictionaries.TryGetValue("Dark", out var darkDict) &&
+            darkDict is ResourceDictionary dark &&
+            dark.TryGetValue(key, out var darkValue) && darkValue is Brush darkBrush &&
+            IsDarkTheme())
+            return darkBrush;
+        return (Brush)Application.Current.Resources[key];
+    }
+    private static bool IsDarkTheme()
+    {
+        try
+        {
+            using var key = Microsoft.Win32.Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Themes\Personalize");
+            return key?.GetValue("AppsUseLightTheme") is not int value || value == 0;
+        }
+        catch (System.Security.SecurityException) { return false; }
+        catch (UnauthorizedAccessException) { return false; }
+    }
     private static Border Card(TextBlock title, params UIElement[] children)
     {
         var body = new StackPanel { Spacing = 14 };
@@ -71,7 +90,7 @@ internal sealed class SettingsWindow : Window
             Padding = new Thickness(20),
             BorderThickness = new Thickness(1),
             BorderBrush = new SolidColorBrush(Windows.UI.Color.FromArgb(55, 150, 190, 230)),
-            Background = (Brush)Application.Current.Resources["CardBackgroundFillColorDefaultBrush"],
+            Background = ThemeBrush("CardBackgroundFillColorDefaultBrush"),
             Child = body
         };
     }
@@ -200,6 +219,7 @@ internal sealed class SettingsWindow : Window
             finally { save.IsEnabled = true; }
         };
         ApplyLocalization();
+        WindowChrome.Apply(this);
     }
 
     public void ApplyLocalization()
