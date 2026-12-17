@@ -11,6 +11,13 @@ internal static class WindowChrome
 {
     private const int DwmwaUseImmersiveDarkMode = 20;
     private static readonly SolidColorBrush DarkRoot = new(Color.FromArgb(214, 16, 16, 16));
+    private static readonly SolidColorBrush DarkTrayMenu = new(Color.FromArgb(255, 16, 16, 16));
+
+    public static Brush TrayMenuSurface(FrameworkElement? themeSource = null)
+    {
+        var dark = themeSource?.ActualTheme == ElementTheme.Dark || themeSource is null && IsSystemDark();
+        return dark ? DarkTrayMenu : (Brush)Application.Current.Resources["LayerFillColorDefaultBrush"];
+    }
 
     public static void Apply(Window window)
     {
@@ -81,7 +88,7 @@ internal static class WindowChrome
                 panel.Background = fill;
                 break;
             case Border border:
-                border.Background = fill ?? (Brush)Application.Current.Resources["LayerFillColorDefaultBrush"];
+                border.Background = TrayMenuSurface(border);
                 break;
         }
     }
@@ -90,6 +97,17 @@ internal static class WindowChrome
     {
         if (window.Content is FrameworkElement root)
             return root.ActualTheme == ElementTheme.Dark;
+        try
+        {
+            using var key = Microsoft.Win32.Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Themes\Personalize");
+            return key?.GetValue("AppsUseLightTheme") is not int value || value == 0;
+        }
+        catch (System.Security.SecurityException) { return false; }
+        catch (UnauthorizedAccessException) { return false; }
+    }
+
+    private static bool IsSystemDark()
+    {
         try
         {
             using var key = Microsoft.Win32.Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Themes\Personalize");
