@@ -23,6 +23,8 @@ internal sealed class TrayMenuWindow : Window, IDisposable
     };
     private readonly ScrollViewer scroll;
     private readonly nint hwnd;
+    private readonly OverlappedPresenter presenter;
+    private readonly SubclassProc subclassProc;
     private readonly Action<Action> run;
     private readonly Func<bool> isTrayRightClick;
     private readonly List<Button> buttons = [];
@@ -42,21 +44,22 @@ internal sealed class TrayMenuWindow : Window, IDisposable
         Title = Loc.Get("MenuTitle");
         search.PlaceholderText = Loc.Get("SearchPlaceholder");
         hwnd = WinRT.Interop.WindowNative.GetWindowHandle(this);
+        subclassProc = WindowSubclass;
+        SetWindowSubclass(hwnd, subclassProc, 1, 0);
         AppWindow.IsShownInSwitchers = Environment.GetCommandLineArgs().Contains("--preview-tray-menu");
-        var presenter = OverlappedPresenter.Create();
-        presenter.SetBorderAndTitleBar(true, false);
+        presenter = OverlappedPresenter.Create();
+        // Window chrome draws a light frame around the root menu; flyouts have none.
+        presenter.SetBorderAndTitleBar(false, false);
         presenter.IsResizable = false;
         presenter.IsMaximizable = false;
         presenter.IsMinimizable = false;
         presenter.IsAlwaysOnTop = true;
         AppWindow.SetPresenter(presenter);
-        if (!Environment.GetCommandLineArgs().Contains("--preview-tray-menu"))
-        {
-            var exStyle = GetWindowLongPtr(hwnd, -20).ToInt64();
-            SetWindowLongPtr(hwnd, -20, new nint((exStyle | 0x80) & ~0x40000));
-        }
+        HideWindowFrame();
         var corner = 2;
         DwmSetWindowAttribute(hwnd, 33, ref corner, sizeof(int));
+        var borderNone = unchecked((int)0xFFFFFFFE); // DWMWA_COLOR_NONE
+        DwmSetWindowAttribute(hwnd, 34, ref borderNone, sizeof(int));
         scroll = new ScrollViewer
         {
             Content = items,
@@ -336,6 +339,7 @@ internal sealed class TrayMenuWindow : Window, IDisposable
             style.BasedOn = based;
         style.Setters.Add(new Setter(Control.CornerRadiusProperty, new CornerRadius(12)));
         style.Setters.Add(new Setter(Control.BackgroundProperty, WindowChrome.TrayMenuSurface(themeSource)));
+        style.Setters.Add(new Setter(Control.BorderThicknessProperty, new Thickness(0)));
         // Default presenter uses a transparent fill plus Desktop Acrylic, which reads lighter than the parent menu.
         if (maxWidth is { } width)
             style.Setters.Add(new Setter(FrameworkElement.MaxWidthProperty, width));
@@ -366,6 +370,7 @@ internal sealed class TrayMenuWindow : Window, IDisposable
             ? anchorY - height
             : Math.Clamp(anchorY, work.Y + 8, work.Y + work.Height - height - 8);
         AppWindow.MoveAndResize(new RectInt32(left, top, width, height));
+        HideWindowFrame();
         if (!OperatingSystem.IsWindowsVersionAtLeast(10, 0, 22000))
         {
             var radius = (int)(24 * scale);
@@ -375,6 +380,8 @@ internal sealed class TrayMenuWindow : Window, IDisposable
         visible = true;
         Activate();
         SetForegroundWindow(hwnd);
+        HideWindowFrame();
+        DispatcherQueue.TryEnqueue(HideWindowFrame);
         if (keepFocusOnSearch) search.Focus(FocusState.Programmatic);
     }
 
@@ -427,6 +434,30 @@ internal sealed class TrayMenuWindow : Window, IDisposable
         e.Handled = true;
     }
 
+    private void HideWindowFrame()
+    {
+        presenter.SetBorderAndTitleBar(false, false);
+        const long frameStyles = 0x00C00000 | 0x00040000; // WS_CAPTION | WS_THICKFRAME
+        const long frameExStyles = 0x00000001 | 0x00000100 | 0x00000200 | 0x00020000; // DLGMODALFRAME | WINDOWEDGE | CLIENTEDGE | STATICEDGE
+        var style = GetWindowLongPtr(hwnd, -16).ToInt64() & ~frameStyles;
+        SetWindowLongPtr(hwnd, -16, new nint(style));
+        var exStyle = GetWindowLongPtr(hwnd, -20).ToInt64() & ~frameExStyles;
+        if (!Environment.GetCommandLineArgs().Contains("--preview-tray-menu"))
+            exStyle = (exStyle | 0x80) & ~0x40000;
+        SetWindowLongPtr(hwnd, -20, new nint(exStyle));
+        SetWindowPos(hwnd, 0, 0, 0, 0, 0, 0x0001 | 0x0002 | 0x0004 | 0x0010 | 0x0020); // NOSIZE | NOMOVE | NOZORDER | NOACTIVATE | FRAMECHANGED
+        var borderNone = unchecked((int)0xFFFFFFFE); // DWMWA_COLOR_NONE
+        DwmSetWindowAttribute(hwnd, 34, ref borderNone, sizeof(int));
+    }
+
+    private nint WindowSubclass(nint hWnd, uint message, nuint wParam, nint lParam, nuint id, nuint data)
+    {
+        // WinUI keeps a caption frame and restores WS_DLGFRAME; make the whole window client area.
+        if (message == 0x0083 && wParam != 0) return 0; // WM_NCCALCSIZE
+        if (message is 0x0085 or 0x0086) return message == 0x0086 ? 1 : 0; // WM_NCPAINT, WM_NCACTIVATE
+        return DefSubclassProc(hWnd, message, wParam, lParam);
+    }
+
     private void HideOnDeactivation()
     {
         if (!isTrayRightClick()) Hide();
@@ -459,4 +490,8 @@ internal sealed class TrayMenuWindow : Window, IDisposable
     [DllImport("gdi32.dll")] private static extern nint CreateRoundRectRgn(int left, int top, int right, int bottom, int width, int height);
     [DllImport("gdi32.dll")] private static extern bool DeleteObject(nint handle);
     [DllImport("user32.dll")] private static extern int SetWindowRgn(nint hwnd, nint region, bool redraw);
+    [DllImport("user32.dll")] private static extern bool SetWindowPos(nint hwnd, nint insertAfter, int x, int y, int cx, int cy, uint flags);
+    private delegate nint SubclassProc(nint hWnd, uint message, nuint wParam, nint lParam, nuint id, nuint data);
+    [DllImport("comctl32.dll")] private static extern bool SetWindowSubclass(nint hWnd, SubclassProc callback, nuint id, nuint data);
+    [DllImport("comctl32.dll")] private static extern nint DefSubclassProc(nint hWnd, uint message, nuint wParam, nint lParam);
 }
